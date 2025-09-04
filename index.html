@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery App - Factory Method Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+
+      /* Ocean blue background */
+      background:
+        linear-gradient(rgba(0, 0, 50, 0.6), rgba(0, 0, 50, 0.6)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .roles {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .role-card {
+      background: white;
+      margin: 10px;
+      padding: 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: black;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .role-card:hover {
+      transform: scale(1.05);
+      background: #f0f0f0;
+    }
+
+    .dashboard {
+      display: none;
+      background: rgba(255, 255, 255, 0.9);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 700px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .dashboard:target {
+      display: block;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #007BFF;
+    }
+
+    .restaurant-list,
+    .partner-list,
+    .tracking-list {
+      margin-top: 15px;
+    }
+
+    .restaurant-card,
+    .partner-card,
+    .tracking-step {
+      background: #f9f9f9;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 8px;
+      max-width: 400px;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .payment-form label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      /* space between checkbox, image, and text */
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .pay-img {
+      width: 80px;
+      /* set equal width */
+      height: 50px;
+      /* set equal height */
+      object-fit: contain;
+      /* keeps aspect ratio without distortion */
+      margin-right: 10px;
+      /* spacing between image and text */
+      vertical-align: middle;
+      /* aligns image with text */
+    }
+
+    .submit-btn {
+      background: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>🍔 Food Delivery App - Factory Method Demo</header>
+
+  <div class="container">
+    <h2>Select your role:</h2>
+    <div class="roles">
+      <a href="#customer" class="role-card">Customer</a>
+      <a href="#delivery" class="role-card">Delivery Partner</a>
+      <a href="#restaurant" class="role-card">Restaurant</a>
+      <a href="#payment" class="role-card">Payment</a>
+      <a href="#tracking" class="role-card">Tracking</a>
+    </div>
+
+    <!-- Customer Dashboard -->
+    <div id="customer" class="dashboard">
+      <h2>👤 Customer Dashboard</h2>
+      <p>I am a Customer. I can place and track orders!</p>
+      <a href="#" class="back">⬅ Back</a>
+    </div>
+
+    <!-- Delivery Partner Dashboard -->
+    <div id="delivery" class="dashboard">
+      <h2>🚴 Delivery Partner Dashboard</h2>
+      <p>I am a Delivery Partner. I deliver food and view routes!</p>
+
+      <div class="partner-list">
+        <div class="partner-card">🚴 Ramesh - Zone 1</div>
+        <div class="partner-card">🚴 Suresh - Zone 2</div>
+        <div class="partner-card">🚴 Priya - Zone 3</div>
+        <div class="partner-card">🚴 Arjun - Zone 4</div>
+        <div class="partner-card">🚴 Kavya - Zone 5</div>
+      </div>
+
+      <a href="#" class="back">⬅ Back</a>
+    </div>
+
+    <!-- Restaurant Dashboard -->
+    <div id="restaurant" class="dashboard">
+      <h2>🍳 Restaurant Dashboard</h2>
+      <p>I am a Restaurant. I prepare food and manage menu!</p>
+
+      <div class="restaurant-list">
+        <div class="restaurant-card">🍕 Domino's Pizza</div>
+        <div class="restaurant-card">🍔 McDonald's</div>
+        <div class="restaurant-card">🍜 Mainland China</div>
+        <div class="restaurant-card">🥗 Subway</div>
+        <div class="restaurant-card">🍗 KFC</div>
+        <div class="restaurant-card">🥘 Paradise Biryani</div>
+      </div>
+
+      <a href="#" class="back">⬅ Back</a>
+    </div>
+
+    <!-- Payment Dashboard -->
+    <div id="payment" class="dashboard">
+      <h2>💳 Payment Options</h2>
+      <p>Select your preferred payment method:</p>
+
+      <form class="payment-form">
+        <label>
+          <input type="checkbox" name="payment" value="phonepe">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.ngI7tDklNsmicwMQz0PVYwHaD4?pid=Api&P=0&h=180" alt="PhonePe"
+            class="pay-img">
+          PhonePe
+        </label>
+
+        <label>
+          <input type="checkbox" name="payment" value="gpay">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.-xS4KPvDYek_aZfyRuFCxQHaHa?pid=Api&P=0&h=180" alt="Google Pay"
+            class="pay-img">
+          Google Pay
+        </label>
+
+        <label>
+          <input type="checkbox" name="payment" value="cod">
+          <img
+            src="https://cdn4.vectorstock.com/i/1000x1000/53/43/cash-icon-in-flat-style-dollar-banknote-green-vector-14825343.jpg"
+            alt="Cash on Delivery" class="pay-img">
+          Cash on Delivery
+        </label>
+
+        <button type="submit" class="submit-btn">✅ Submit</button>
+      </form>
+
+      <a href="#" class="back">⬅ Back</a>
+    </div>
+
+    <!-- Tracking Dashboard -->
+    <div id="tracking" class="dashboard">
+      <h2>📍 Order Tracking</h2>
+      <p>Track your order in real-time:</p>
+
+      <div class="tracking-list">
+        <div class="tracking-step">📦 Order Placed</div>
+        <div class="tracking-step">🍳 Food Being Prepared</div>
+        <div class="tracking-step">🚚 Out for Delivery</div>
+        <div class="tracking-step">✅ Delivered</div>
+      </div>
+
+      <a href="#" class="back">⬅ Back</a>
+    </div>
+
+  </div>
+
+</body>
+
+</html>
